@@ -39,9 +39,11 @@ final class HomePage
         $jsUrl = BasePath::url('/assets/js/chat.js');
 
         $body = <<<HTML
-        <section class="hero">
-          <h1>Sigil</h1>
-          <p>Describe what it does. Get logo options back. The default model is free.</p>
+        <section class="workspace-intro">
+          <div class="workspace-eyebrow">Identity studio</div>
+          <h2>Give the idea a shape.</h2>
+          <p>Start with what your brand stands for. Explore a concept, refine its character, and choose a rendering route when the direction feels right.</p>
+          <ol class="workspace-flow" aria-label="Identity workflow"><li>Brief</li><li>Refine</li><li>Render</li></ol>
         </section>
 
         <div class="studio">
@@ -88,7 +90,7 @@ final class HomePage
             <p class="muted small">Reworking the concept costs nothing — it runs on your local model. Only generating images can cost money.</p>
             <div id="chat" class="chat"><p class="muted">Write a concept first.</p></div>
             <form id="feedback-form" class="row hidden">
-              <input id="feedback" placeholder="make it bolder, drop the circle, try a seed shape…" autocomplete="off">
+              <input id="feedback" aria-label="Refine the concept" placeholder="make it bolder, drop the circle, try a seed shape…" autocomplete="off">
               <button type="submit" class="btn">Send</button>
             </form>
           </div>
@@ -117,7 +119,7 @@ final class HomePage
         <script type="module" src="{$jsUrl}"></script>
         HTML;
 
-        Layout::render($this->app, ['title' => 'Sigil — logo generator', 'nav' => 'studio', 'css' => 'chat.css', 'body' => $body]);
+        Layout::render($this->app, ['title' => 'Sigil — logo generator', 'nav' => 'studio', 'body' => $body]);
     }
 
     /**
@@ -138,7 +140,7 @@ final class HomePage
 
         $note = $m['available']
             ? ''
-            : '<div class="model-missing">Set <code>' . htmlspecialchars((string) $m['requires_key']) . '</code> in .env to enable</div>';
+            : '<div class="model-missing">Image access is not configured for this workspace.</div>';
 
         $formats = htmlspecialchars(implode(',', $m['formats']));
         $defaultFormat = htmlspecialchars($m['default_format']);

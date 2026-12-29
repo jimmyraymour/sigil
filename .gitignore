@@ -26,3 +26,22 @@ sigil_git.md
 *.swp
 .idea/
 .vscode/
+# Workspace separation: keep reports, notes, memory, and backups out of code repos
+/docs/
+/documents/
+/agent-notes/
+/project_memory/
+/agent-memory/
+/storage/reports/
+/backup_data/
+/_backups/
+/_tracker/
+/scratch/
+/.superpowers/
+/*-REPORT.md
+/*_REPORT*.md
+/*HANDOFF*.md
+/MERIDIAN*.md
+/meridian-guide-*.md
+/PROJECT_MEMORY.md
+/criteria_evaluation_report.md

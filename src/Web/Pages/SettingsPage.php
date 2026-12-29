@@ -97,6 +97,6 @@ final class SettingsPage
         </div>
         HTML;
 
-        Layout::render($this->app, ['title' => 'Settings', 'nav' => 'settings', 'css' => 'base.css', 'body' => $body]);
+        Layout::render($this->app, ['title' => 'Settings', 'nav' => 'settings', 'body' => $body]);
     }
 }

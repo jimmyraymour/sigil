@@ -26,6 +26,6 @@ final class LibraryPage
         <script type="module" src="{$jsUrl}"></script>
         HTML;
 
-        Layout::render($this->app, ['title' => 'Library', 'nav' => 'library', 'css' => 'library.css', 'body' => $body]);
+        Layout::render($this->app, ['title' => 'Library', 'nav' => 'library', 'body' => $body]);
     }
 }
